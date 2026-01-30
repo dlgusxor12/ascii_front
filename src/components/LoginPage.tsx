@@ -60,19 +60,19 @@ export function LoginPage({ userType, onLogin, onSignup, onBack }: LoginPageProp
           </button>
         </div>
 
-        <div className="flex-1 flex items-center justify-center p-6">
+        <div className="flex-1 flex items-center justify-center p-4 md:p-6">
           <div className="w-full max-w-md">
-            <div className="text-center mb-8">
-              <div className="flex items-center justify-center mb-4">
-                <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center">
-                  <Heart className="w-8 h-8 text-indigo-600" />
+            <div className="text-center mb-6 md:mb-8">
+              <div className="flex items-center justify-center mb-3 md:mb-4">
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <Heart className="w-6 h-6 md:w-8 md:h-8 text-indigo-600" />
                 </div>
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">동행자 로그인</h1>
-              <p className="text-gray-600">어르신을 도와주세요</p>
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">동행자 로그인</h1>
+              <p className="text-sm md:text-base text-gray-600">어르신을 도와주세요</p>
             </div>
 
-            <form onSubmit={handleUserLogin} className="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+            <form onSubmit={handleUserLogin} className="bg-white rounded-2xl shadow-xl p-6 md:p-8 space-y-4 md:space-y-6">
               <div>
                 <label className="block mb-2">
                   <div className="flex items-center mb-2">
@@ -109,7 +109,7 @@ export function LoginPage({ userType, onLogin, onSignup, onBack }: LoginPageProp
 
               <button
                 type="submit"
-                className="w-full bg-indigo-600 text-white rounded-xl py-3 px-4 hover:bg-indigo-700 transition-colors font-semibold text-lg shadow-lg"
+                className="w-full bg-indigo-600 text-white rounded-xl py-3 px-4 hover:bg-indigo-700 transition-colors font-semibold text-base md:text-lg shadow-lg"
               >
                 로그인
               </button>
@@ -118,7 +118,7 @@ export function LoginPage({ userType, onLogin, onSignup, onBack }: LoginPageProp
                 <button
                   type="button"
                   onClick={onSignup}
-                  className="text-indigo-600 hover:text-indigo-700 font-medium"
+                  className="text-sm md:text-base text-indigo-600 hover:text-indigo-700 font-medium"
                 >
                   계정이 없으신가요? 회원가입
                 </button>
@@ -139,16 +139,16 @@ export function LoginPage({ userType, onLogin, onSignup, onBack }: LoginPageProp
         </button>
       </div>
 
-      <div className="flex-1 flex items-center justify-center p-6">
+      <div className="flex-1 flex items-center justify-center p-4 md:p-6">
         <div className="w-full max-w-md">
-          <div className="text-center mb-8">
-            <div className="flex items-center justify-center mb-4">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                <User className="w-8 h-8 text-blue-600" />
+          <div className="text-center mb-6 md:mb-8">
+            <div className="flex items-center justify-center mb-3 md:mb-4">
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                <User className="w-6 h-6 md:w-8 md:h-8 text-blue-600" />
               </div>
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">이용자 로그인</h1>
-            <p className="text-gray-600">병원 동행 서비스를 이용하세요</p>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">이용자 로그인</h1>
+            <p className="text-sm md:text-base text-gray-600">병원 동행 서비스를 이용하세요</p>
           </div>
 
           {/* 탭 선택 */}
@@ -156,28 +156,30 @@ export function LoginPage({ userType, onLogin, onSignup, onBack }: LoginPageProp
             <div className="flex border-b">
               <button
                 onClick={() => setLoginTab('user')}
-                className={`flex-1 py-4 px-6 font-semibold transition-colors ${
+                className={`flex-1 py-3 md:py-4 px-3 md:px-6 font-semibold text-sm md:text-base transition-colors ${
                   loginTab === 'user'
                     ? 'text-indigo-600 border-b-2 border-indigo-600 bg-white'
                     : 'text-gray-500 hover:text-gray-700 bg-gray-50'
                 }`}
               >
                 <div className="flex items-center justify-center">
-                  <User className="w-5 h-5 mr-2" />
-                  이용자 로그인
+                  <User className="w-4 h-4 md:w-5 md:h-5 mr-1 md:mr-2" />
+                  <span className="hidden sm:inline">이용자 로그인</span>
+                  <span className="sm:hidden">이용자</span>
                 </div>
               </button>
               <button
                 onClick={() => setLoginTab('guardian')}
-                className={`flex-1 py-4 px-6 font-semibold transition-colors ${
+                className={`flex-1 py-3 md:py-4 px-3 md:px-6 font-semibold text-sm md:text-base transition-colors ${
                   loginTab === 'guardian'
                     ? 'text-indigo-600 border-b-2 border-indigo-600 bg-white'
                     : 'text-gray-500 hover:text-gray-700 bg-gray-50'
                 }`}
               >
                 <div className="flex items-center justify-center">
-                  <Shield className="w-5 h-5 mr-2" />
-                  보호자 로그인
+                  <Shield className="w-4 h-4 md:w-5 md:h-5 mr-1 md:mr-2" />
+                  <span className="hidden sm:inline">보호자 로그인</span>
+                  <span className="sm:hidden">보호자</span>
                 </div>
               </button>
             </div>
